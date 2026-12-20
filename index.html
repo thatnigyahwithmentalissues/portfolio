@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Website samples</title>
+    <meta name="description" content="Sample websites for local businesses in India." />
+    <meta name="theme-color" content="#0f151c" />
+    <style>
+      :root {
+        --bg: #0f151c; --surface: #17202a; --border: #263340;
+        --text: #e9eff5; --muted: #a3b3c2; --accent: #a9cce8;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
+        font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      main { max-width: 960px; margin: 0 auto; padding: clamp(3rem, 8vw, 6rem) clamp(1.25rem, 4vw, 3rem); }
+      h1 { margin: 0 0 0.75rem; font-size: clamp(2.25rem, 1.6rem + 3vw, 3.5rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.1; }
+      .lead { margin: 0 0 3rem; max-width: 34rem; color: var(--muted); font-size: 1.125rem; }
+      ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+      a.card {
+        display: grid; gap: 0.35rem; padding: 1.5rem 1.75rem; text-decoration: none; color: inherit;
+        background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+        transition: border-color 160ms ease, transform 160ms ease;
+      }
+      a.card:hover { border-color: rgba(169, 204, 232, 0.5); }
+      a.card:active { transform: translateY(2px); }
+      a.card:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+      .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+      .name { font-size: 1.375rem; font-weight: 600; letter-spacing: -0.02em; }
+      .tag { color: var(--accent); font-size: 0.9375rem; }
+      .desc { color: var(--muted); }
+      footer { margin-top: 4rem; color: var(--muted); font-size: 0.9375rem; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Website samples</h1>
+      <p class="lead">Custom websites for local businesses, designed mobile first for visitors who arrive from WhatsApp.</p>
+
+      <ul>
+        <li>
+          <a class="card" href="./ridgeform/">
+            <span class="card-top">
+              <span class="name">Ridgeform</span>
+              <span class="tag">Gym and fitness studio →</span>
+            </span>
+            <span class="desc">A calm, premium one-page site with timings, plans in ₹, coaches, an FAQ and a WhatsApp enquiry form.</span>
+          </a>
+        </li>
+      </ul>
+
+      <footer>All businesses shown here are fictional samples.</footer>
+    </main>
+  </body>
+</html>

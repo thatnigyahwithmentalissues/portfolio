@@ -1,6 +1,8 @@
-# Builds the site and publishes it to GitHub Pages on every push to main.
-# One-time setup on GitHub: Settings → Pages → Source: "GitHub Actions".
-name: Deploy to GitHub Pages
+# Builds every sample and publishes the portfolio to GitHub Pages on each push to main.
+#   https://<user>.github.io/<repo>/            portfolio landing page (index.html at the repo root)
+#   https://<user>.github.io/<repo>/ridgeform/  Ridgeform sample
+# To add a sample: put it in its own folder and copy the "Build Ridgeform" step for it.
+name: Deploy portfolio to GitHub Pages
 
 on:
   push:
@@ -16,14 +18,39 @@ concurrency:
   group: pages
   cancel-in-progress: true
 
+env:
+  SITE_URL: https://${{ github.repository_owner }}.github.io
+  REPO_PATH: /${{ github.event.repository.name }}
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: withastro/action@v3
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
+          cache: npm
+          cache-dependency-path: ridgeform/package-lock.json
+
+      - name: Build Ridgeform
+        working-directory: ridgeform
+        env:
+          BASE_PATH: ${{ env.REPO_PATH }}/ridgeform
+        run: |
+          npm ci
+          npm run build
+
+      - name: Assemble site
+        run: |
+          mkdir -p _site/ridgeform
+          cp index.html _site/
+          cp -r ridgeform/dist/. _site/ridgeform/
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
 
   deploy:
     needs: build
