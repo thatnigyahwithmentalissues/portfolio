@@ -1,0 +1,143 @@
+---
+import { site } from '../data/site.js';
+---
+<header class="site-header" data-header>
+  <div class="wrap header-inner">
+    <a class="wordmark" href="#top" aria-label={`${site.name}, back to top`}>
+      <svg class="wordmark-mark" viewBox="0 0 40 24" aria-hidden="true" focusable="false">
+        <path d="M3 21 L13 6 L20 14.5 L25 8.5 L37 21" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span>{site.name}</span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Main">
+      <ul>
+        {site.nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn--primary btn--small header-cta" href="#enquiry">Book a visit</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+        <span class="visually-hidden" data-menu-label>Open menu</span>
+        <span class="menu-icon" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" data-menu hidden>
+    <nav aria-label="Mobile">
+      <ul>
+        {site.nav.map((item) => <li><a href={item.href} data-menu-link>{item.label}</a></li>)}
+      </ul>
+    </nav>
+    <a class="btn btn--primary btn--block" href="#enquiry" data-menu-link>Book a visit</a>
+    <p class="mobile-menu-meta"><a href={site.phoneHref}>{site.phone}</a></p>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--color-bg);
+    border-bottom: 1px solid transparent;
+    transition: border-color 300ms ease;
+  }
+  .site-header.is-scrolled { border-bottom-color: var(--color-border); }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5);
+    height: var(--header-height);
+  }
+
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1.25rem;
+    letter-spacing: -0.03em;
+    text-decoration: none;
+    color: var(--color-text);
+  }
+  .wordmark:hover { color: var(--color-text); }
+  .wordmark-mark { width: 30px; height: 18px; color: var(--color-accent); }
+
+  .nav-desktop { display: none; }
+  .nav-desktop ul { display: flex; gap: var(--space-2); }
+  .nav-desktop a {
+    display: block;
+    padding: 0.5rem 0.9rem;
+    border-radius: var(--radius-pill);
+    color: var(--color-text-muted);
+    text-decoration: none;
+    font-size: 0.9875rem;
+    transition: color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+  }
+  .nav-desktop a:hover { color: var(--color-text); background: var(--color-surface); }
+
+  .header-actions { display: flex; align-items: center; gap: var(--space-3); }
+  .header-cta { display: none; }
+
+  .menu-toggle {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-text);
+    cursor: pointer;
+  }
+  .menu-toggle:focus-visible { border-radius: var(--radius-pill); }
+  .menu-icon { display: grid; gap: 6px; width: 18px; }
+  .menu-icon span {
+    display: block;
+    height: 1.5px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 240ms var(--ease);
+  }
+  .menu-toggle[aria-expanded='true'] .menu-icon span:first-child { transform: translateY(3.75px) rotate(45deg); }
+  .menu-toggle[aria-expanded='true'] .menu-icon span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+
+  .mobile-menu {
+    position: absolute;
+    left: var(--space-3);
+    right: var(--space-3);
+    top: calc(var(--header-height) - 4px);
+    padding: var(--space-4) var(--space-4) var(--space-5);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-float);
+  }
+  .mobile-menu ul { display: grid; margin-bottom: var(--space-4); }
+  .mobile-menu li + li { border-top: 1px solid var(--color-border); }
+  .mobile-menu ul a {
+    display: block;
+    padding: 0.95rem 0.5rem;
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+  .mobile-menu-meta { margin-top: var(--space-4); text-align: center; color: var(--color-text-muted); font-size: var(--text-small); }
+  .mobile-menu-meta a { text-decoration: none; }
+
+  @media (min-width: 560px) {
+    .header-cta { display: inline-flex; }
+  }
+  @media (min-width: 900px) {
+    .nav-desktop { display: block; }
+    .menu-toggle, .mobile-menu { display: none; }
+  }
+</style>

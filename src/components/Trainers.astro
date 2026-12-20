@@ -1,0 +1,55 @@
+---
+import { Picture } from 'astro:assets';
+import { site } from '../data/site.js';
+const { title, text, people } = site.trainers;
+---
+<section class="section trainers" id="trainers" aria-labelledby="trainers-title">
+  <div class="wrap">
+    <div class="section-head section-head--split reveal">
+      <h2 id="trainers-title">{title}</h2>
+      <p>{text}</p>
+    </div>
+
+    <ul class="trainer-list">
+      {people.map((p) => (
+        <li class="trainer reveal">
+          <div class="trainer-photo media">
+            <Picture
+              src={p.image}
+              alt={p.imageAlt}
+              formats={['webp']}
+              widths={[400, 640, 900]}
+              sizes="(min-width: 900px) 30vw, (min-width: 600px) 45vw, 90vw"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="trainer-body">
+            <h3>{p.name}</h3>
+            <p class="trainer-role">{p.role}</p>
+            <p class="trainer-bio">{p.bio}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .trainer-list { display: grid; gap: var(--space-7); }
+  .trainer { display: grid; gap: var(--space-4); }
+  .trainer-photo { aspect-ratio: 4 / 5; }
+  .trainer-photo :global(img) { object-position: 50% 25%; }
+  .trainer-body { display: grid; gap: var(--space-1); }
+  .trainer-role { color: var(--color-accent); font-size: var(--text-small); font-weight: 500; }
+  .trainer-bio { color: var(--color-text-muted); margin-top: var(--space-2); max-width: 26rem; }
+
+  @media (min-width: 700px) {
+    .trainer-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-7) var(--space-4); }
+  }
+  @media (min-width: 900px) {
+    .trainer-list { gap: var(--space-7) var(--space-5); }
+    /* Gentle offset for a less uniform rhythm */
+    .trainer:nth-child(2) { margin-top: var(--space-8); }
+  }
+</style>

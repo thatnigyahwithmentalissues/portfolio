@@ -1,0 +1,118 @@
+---
+import { site } from '../data/site.js';
+const { title, text, note, items, ptNote } = site.plans;
+---
+<section class="section plans" id="plans" aria-labelledby="plans-title">
+  <div class="wrap">
+    <div class="section-head section-head--split reveal">
+      <h2 id="plans-title">{title}</h2>
+      <p>{text}</p>
+    </div>
+
+    <ul class="plan-list">
+      {items.map((plan) => (
+        <li class={`plan reveal${plan.badge ? ' plan--featured' : ''}`}>
+          <div class="plan-top">
+            <h3>{plan.name}</h3>
+            {plan.badge && <span class="plan-badge">{plan.badge}</span>}
+          </div>
+          <p class="plan-price">
+            <span class="plan-amount">{plan.price}</span>
+            <span class="plan-period">{plan.period}</span>
+          </p>
+          <p class="plan-per-month">Works out to {plan.perMonth}</p>
+          <ul class="plan-features">
+            {plan.features.map((f) => <li>{f}</li>)}
+          </ul>
+          <a class={`btn ${plan.badge ? 'btn--primary' : 'btn--secondary'} btn--block`} href="#enquiry" data-plan={plan.name}>
+            Ask about {plan.name.toLowerCase()}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="plan-notes reveal">
+      <p>{ptNote}</p>
+      <p class="plan-example"><span class="plan-example-mark" aria-hidden="true"></span>{note}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .plan-list { display: grid; gap: var(--space-4); }
+  .plan {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+  }
+  .plan--featured { border-color: rgba(169, 204, 232, 0.45); }
+
+  .plan-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+  .plan-top h3 { font-size: 1.25rem; font-weight: 600; }
+  .plan-badge {
+    padding: 0.2rem 0.7rem;
+    border-radius: var(--radius-pill);
+    background: rgba(226, 201, 166, 0.12);
+    color: var(--color-warm);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .plan-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; margin-top: var(--space-3); }
+  .plan-amount {
+    font-family: var(--font-heading);
+    font-size: clamp(2.25rem, 1.9rem + 1.4vw, 3rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .plan-period { color: var(--color-text-muted); }
+  .plan-per-month { color: var(--color-text-muted); font-size: var(--text-small); }
+
+  .plan-features {
+    display: grid;
+    gap: var(--space-2);
+    margin: var(--space-3) 0 var(--space-5);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
+  }
+  .plan-features li { position: relative; padding-left: 1.5rem; }
+  .plan-features li::before {
+    content: '';
+    position: absolute;
+    left: 0.15rem;
+    top: 0.62em;
+    width: 0.6rem;
+    height: 0.32rem;
+    border-left: 1.5px solid var(--color-accent);
+    border-bottom: 1.5px solid var(--color-accent);
+    border-radius: 1px;
+    transform: rotate(-45deg);
+  }
+  .plan .btn { margin-top: auto; }
+
+  .plan-notes {
+    display: grid;
+    gap: var(--space-2);
+    margin-top: var(--space-6);
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+  .plan-example { display: inline-flex; align-items: center; gap: 0.5rem; }
+  .plan-example-mark { width: 6px; height: 6px; border-radius: 50%; background: var(--color-warm); }
+
+  @media (min-width: 720px) {
+    .plan-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+    .plan { padding: var(--space-5) var(--space-4); }
+  }
+  @media (min-width: 1000px) {
+    .plan-list { gap: var(--space-5); }
+    .plan { padding: 2.25rem; }
+    .plan-notes { grid-template-columns: 1fr auto; align-items: center; }
+  }
+</style>

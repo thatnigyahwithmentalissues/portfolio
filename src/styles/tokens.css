@@ -1,0 +1,73 @@
+/*
+  Ridgeform design tokens.
+  Rebrand a new gym by editing this file (colours, shape, spacing) and src/data/site.js (content).
+*/
+:root {
+  /* Colour: dark neutrals */
+  --color-bg: #0f151c;          /* page background, deep blue-charcoal */
+  --color-surface: #17202a;     /* raised cards, inputs, secondary buttons */
+  --color-surface-2: #1c2733;   /* hover state of raised surfaces */
+  --color-border: #263340;      /* hairlines */
+
+  /* Colour: text */
+  --color-text: #e9eff5;        /* main text, soft blue-white */
+  --color-text-muted: #a3b3c2;  /* secondary text (8.6:1 on bg) */
+  --color-text-on-accent: #0f151c;
+
+  /* Colour: accents (use sparingly) */
+  --color-accent: #a9cce8;      /* ice blue */
+  --color-accent-hover: #bcd8ee;
+  --color-warm: #e2c9a6;        /* soft sand, tiny details only */
+
+  /* Floating WhatsApp button */
+  --color-whatsapp: #a9cce8;
+
+  /* Typography */
+  --font-heading: 'Manrope Variable', 'Manrope', system-ui, sans-serif;
+  --font-body: 'Figtree Variable', 'Figtree', system-ui, sans-serif;
+  --text-base: 1.0625rem;       /* 17px */
+  --text-small: 0.9375rem;
+  --text-lead: clamp(1.0625rem, 0.98rem + 0.35vw, 1.25rem);
+  --text-h1: clamp(2.375rem, 1.6rem + 3.6vw, 4.5rem);
+  --text-h2: clamp(1.875rem, 1.45rem + 1.9vw, 3rem);
+  --text-h3: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+  --leading-body: 1.6;
+  --leading-tight: 1.08;
+  --tracking-tight: -0.025em;
+
+  /* Shape: no sharp corners anywhere */
+  --radius-pill: 999px;
+  --radius-image: 24px;
+  --radius-card: 20px;
+  --radius-input: 14px;
+  --radius-small: 10px;
+
+  /* Shadows */
+  --shadow-btn: 0 8px 20px -4px rgba(169, 204, 232, 0.28);
+  --shadow-btn-secondary: 0 8px 20px -6px rgba(169, 204, 232, 0.16);
+  --shadow-float: 0 10px 28px -6px rgba(0, 0, 0, 0.55);
+
+  /* Focus */
+  --focus-ring: 0 0 0 3px var(--color-bg), 0 0 0 5px var(--color-accent);
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --section-gap: clamp(5rem, 3.5rem + 7vw, 10rem);
+  --gutter: clamp(1.25rem, 0.8rem + 2.2vw, 3rem);
+  --max-width: 1240px;
+  --header-height: 68px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-reveal: 800ms;
+  --dur-image: 1200ms;
+}

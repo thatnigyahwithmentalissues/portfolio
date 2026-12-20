@@ -1,0 +1,203 @@
+---
+import { site } from '../data/site.js';
+const { title, text, goals, times } = site.enquiry;
+---
+<section class="section enquiry" id="enquiry" aria-labelledby="enquiry-title">
+  <div class="wrap">
+    <div class="enquiry-panel">
+      <div class="enquiry-head reveal">
+        <h2 id="enquiry-title">{title}</h2>
+        <p class="muted">{text}</p>
+        <div class="enquiry-contact">
+          <p class="enquiry-alt muted">Prefer to talk? Call <a href={site.phoneHref}>{site.phone}</a>, or send us a message without filling the form.</p>
+          <a class="btn btn--secondary" href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(site.whatsappGreeting)}`} target="_blank" rel="noopener">
+            Message on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span>
+          </a>
+        </div>
+      </div>
+
+      <form
+        class="form reveal"
+        action={`https://wa.me/${site.whatsapp}`}
+        method="get"
+        target="_blank"
+        novalidate
+        data-enquiry
+        data-whatsapp={site.whatsapp}
+        data-gym={site.name}
+      >
+        <div class="field">
+          <label for="f-name">Your name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-error" />
+          <p class="field-error" id="f-name-error" data-error-for="f-name" hidden>Please add your name.</p>
+        </div>
+
+        <div class="field">
+          <label for="f-phone">Phone number</label>
+          <input
+            id="f-phone"
+            name="phone"
+            type="tel"
+            inputmode="tel"
+            autocomplete="tel"
+            required
+            aria-describedby="f-phone-hint f-phone-error"
+          />
+          <p class="field-hint" id="f-phone-hint">10-digit mobile number</p>
+          <p class="field-error" id="f-phone-error" data-error-for="f-phone" hidden>Please enter a 10-digit mobile number.</p>
+        </div>
+
+        <div class="field">
+          <label for="f-goal">Main goal</label>
+          <div class="select">
+            <select id="f-goal" name="goal" required aria-describedby="f-goal-error">
+              <option value="" disabled selected>Choose one</option>
+              {goals.map((g) => <option>{g}</option>)}
+            </select>
+          </div>
+          <p class="field-error" id="f-goal-error" data-error-for="f-goal" hidden>Please choose a goal.</p>
+        </div>
+
+        <fieldset class="field">
+          <legend>Preferred time</legend>
+          <div class="choices">
+            {times.map((t, i) => (
+              <label class="choice">
+                <input type="radio" name="time" value={t} checked={i === 0} />
+                <span>{t}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <button class="btn btn--primary btn--block form-submit" type="submit">Continue on WhatsApp</button>
+        <p class="form-note">Opens WhatsApp with your details filled in. Nothing is sent until you press send there.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .enquiry-panel {
+    display: grid;
+    gap: var(--space-7);
+    padding: clamp(1.5rem, 0.6rem + 4vw, 4.5rem) clamp(1.25rem, 0.4rem + 4vw, 4.5rem);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+  }
+  .enquiry-head { display: grid; gap: var(--space-4); align-content: start; }
+  .enquiry-head p { max-width: 26rem; font-size: var(--text-lead); }
+  .enquiry-contact {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-border);
+  }
+  .enquiry-head .enquiry-alt { font-size: var(--text-small); max-width: 22rem; }
+  @media (max-width: 959px) {
+    .enquiry-contact { display: none; }
+  }
+
+  .form { display: grid; gap: var(--space-5); }
+  .field { display: grid; gap: var(--space-2); min-width: 0; margin: 0; padding: 0; border: 0; }
+  label, legend { font-weight: 500; font-size: 0.9375rem; }
+  legend { padding: 0; margin-bottom: var(--space-2); }
+
+  input[type='text'],
+  input[type='tel'],
+  select {
+    width: 100%;
+    min-height: 52px;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-input);
+    background: var(--color-bg);
+    color: var(--color-text);
+    font: inherit;
+    transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+  }
+  input:hover, select:hover { border-color: #344656; }
+  input:focus-visible, select:focus-visible {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(169, 204, 232, 0.22);
+    border-radius: var(--radius-input);
+  }
+  input[aria-invalid='true'], select[aria-invalid='true'] { border-color: var(--color-warm); }
+
+  .select { position: relative; }
+  .select select { appearance: none; -webkit-appearance: none; padding-right: 2.75rem; cursor: pointer; }
+  .select select:invalid { color: var(--color-text-muted); }
+  .select option { color: var(--color-text); background: var(--color-surface); }
+  .select::after {
+    content: '';
+    position: absolute;
+    right: 1.15rem;
+    top: 50%;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-top: -0.4rem;
+    border-right: 1.5px solid var(--color-text-muted);
+    border-bottom: 1.5px solid var(--color-text-muted);
+    border-radius: 1px;
+    transform: rotate(45deg);
+    pointer-events: none;
+  }
+
+  .field-hint { color: var(--color-text-muted); font-size: 0.875rem; }
+  .field-error { color: var(--color-warm); font-size: 0.875rem; }
+
+  .choices { display: grid; gap: var(--space-2); }
+  .choice {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-input);
+    background: var(--color-bg);
+    font-weight: 400;
+    cursor: pointer;
+    transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+  }
+  .choice:hover { border-color: #344656; }
+  .choice input {
+    appearance: none;
+    -webkit-appearance: none;
+    flex: none;
+    width: 1.15rem;
+    height: 1.15rem;
+    margin: 0;
+    border: 1.5px solid var(--color-text-muted);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+  }
+  .choice input::before {
+    content: '';
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--color-accent);
+    transform: scale(0);
+    transition: transform var(--dur-fast) ease;
+  }
+  .choice input:checked { border-color: var(--color-accent); }
+  .choice input:checked::before { transform: scale(1); }
+  .choice:has(input:checked) { border-color: rgba(169, 204, 232, 0.5); background: rgba(169, 204, 232, 0.05); }
+  .choice input:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 50%; }
+
+  .form-submit { margin-top: var(--space-2); }
+  .form-note { color: var(--color-text-muted); font-size: 0.875rem; text-align: center; }
+
+  @media (min-width: 600px) {
+    .choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 960px) {
+    .enquiry-panel { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-8); }
+  }
+</style>

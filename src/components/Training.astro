@@ -1,0 +1,64 @@
+---
+import { site } from '../data/site.js';
+const { title, text, items } = site.training;
+---
+<section class="section training" id="training" aria-labelledby="training-title">
+  <div class="wrap training-grid">
+    <div class="training-head reveal">
+      <h2 id="training-title">{title}</h2>
+      <p class="muted">{text}</p>
+    </div>
+
+    <ol class="training-list">
+      {items.map((item, i) => (
+        <li class="training-item reveal">
+          <span class="training-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{item.title}</h3>
+          <p class="training-text">{item.text}</p>
+          <p class="training-detail">{item.detail}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .training-grid { display: grid; gap: clamp(2.5rem, 2rem + 2vw, 4rem); }
+  .training-head { display: grid; gap: var(--space-4); align-content: start; }
+  .training-head p { font-size: var(--text-lead); max-width: 30rem; }
+
+  .training-list { border-top: 1px solid var(--color-border); }
+  .training-item {
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    column-gap: var(--space-3);
+    row-gap: var(--space-2);
+    padding-block: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .training-num {
+    grid-row: 1;
+    padding-top: 0.3em;
+    color: var(--color-accent);
+    font-family: var(--font-heading);
+    font-size: var(--text-small);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  .training-item h3 { grid-column: 2; font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem); letter-spacing: -0.03em; }
+  .training-text, .training-detail { grid-column: 2; }
+  .training-text { color: var(--color-text-muted); max-width: 34rem; }
+  .training-detail { font-size: var(--text-small); color: var(--color-text); }
+
+  @media (min-width: 960px) {
+    .training-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-8); }
+    .training-head { position: sticky; top: calc(var(--header-height) + var(--space-6)); }
+    .training-item {
+      grid-template-columns: 3.5rem minmax(0, 0.9fr) minmax(0, 1.4fr);
+      column-gap: var(--space-5);
+    }
+    .training-item h3 { grid-column: 2; grid-row: 1 / 3; }
+    .training-text { grid-column: 3; grid-row: 1; }
+    .training-detail { grid-column: 3; grid-row: 2; }
+  }
+</style>

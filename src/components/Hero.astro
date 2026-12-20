@@ -1,0 +1,94 @@
+---
+import { Picture } from 'astro:assets';
+import { site } from '../data/site.js';
+import { formatRanges } from '../lib/hours.js';
+
+const monday = formatRanges(site.hours[1]);
+---
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1 id="hero-title">{site.hero.title}</h1>
+      <p class="hero-text">{site.hero.text}</p>
+      <div class="btn-row hero-actions">
+        <a class="btn btn--primary" href="#enquiry">Book a visit</a>
+        <a class="btn btn--secondary" href="#plans">See plans</a>
+      </div>
+    </div>
+
+    <div class="hours" data-hours={JSON.stringify(site.hours)} data-tz={site.timezone} aria-live="polite">
+      <span class="hours-dot" aria-hidden="true"></span>
+      <div>
+        <p class="hours-status" data-hours-status>Monday to Saturday</p>
+        <p class="hours-detail" data-hours-detail>{monday}</p>
+      </div>
+    </div>
+
+    <div class="hero-media media">
+      <Picture
+        src={site.hero.image}
+        alt={site.hero.imageAlt}
+        formats={['webp']}
+        widths={[640, 960, 1400, 2000]}
+        sizes="(min-width: 960px) 58vw, 100vw"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { padding-top: clamp(1.5rem, 1rem + 2.5vw, 3.5rem); padding-bottom: calc(var(--section-gap) / 2); }
+
+  .hero-grid {
+    display: grid;
+    grid-template-areas: 'copy' 'media' 'hours';
+    gap: var(--space-6);
+  }
+
+  .hero-copy { grid-area: copy; display: grid; align-content: end; gap: var(--space-5); }
+  .hero-media { grid-area: media; }
+  .hours { grid-area: hours; }
+  .hero-copy h1 { max-width: 16ch; font-size: clamp(2.25rem, 1.3rem + 4.4vw, 4.5rem); }
+  .hero-text { max-width: 30rem; color: var(--color-text-muted); font-size: var(--text-lead); }
+  .hero-actions { margin-top: var(--space-2); }
+
+  .hours {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    max-width: 26rem;
+  }
+  .hours-dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-top: 0.55em;
+    border-radius: 50%;
+    background: var(--color-text-muted);
+  }
+  .hours.is-open .hours-dot {
+    background: var(--color-accent);
+    box-shadow: 0 0 0 4px rgba(169, 204, 232, 0.16);
+  }
+  .hours-status { font-weight: 600; }
+  .hours-detail { color: var(--color-text-muted); font-size: var(--text-small); }
+
+  .hero-media { aspect-ratio: 4 / 3; }
+  .hero-media :global(img) { object-position: 70% 50%; }
+
+  @media (min-width: 960px) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 5.4fr) minmax(0, 6.6fr);
+      grid-template-areas: 'copy media' 'hours media';
+      grid-template-rows: 1fr auto;
+      column-gap: clamp(2.5rem, 1rem + 3vw, 4.5rem);
+      row-gap: var(--space-7);
+    }
+    .hours { padding-top: var(--space-5); border-top: 1px solid var(--color-border); }
+    .hero-copy h1 { max-width: 11ch; font-size: clamp(3rem, 1.2rem + 3.4vw, 4.5rem); }
+    .hero-media { aspect-ratio: auto; min-height: min(78vh, 680px); }
+  }
+</style>

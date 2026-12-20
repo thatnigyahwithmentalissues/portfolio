@@ -1,0 +1,79 @@
+---
+import { site } from '../data/site.js';
+const { title, text, steps } = site.firstDay;
+---
+<section class="section first-day" id="first-day" aria-labelledby="first-day-title">
+  <div class="wrap">
+    <div class="first-day-panel">
+      <div class="first-day-head reveal">
+        <h2 id="first-day-title">{title}</h2>
+        <p class="muted">{text}</p>
+        <a class="btn btn--secondary" href="#enquiry">Book your first visit</a>
+      </div>
+
+      <ol class="steps">
+        {steps.map((step, i) => (
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">{i + 1}</span>
+            <div>
+              <h3>{step.title}</h3>
+              <p class="muted">{step.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .first-day-panel {
+    display: grid;
+    gap: var(--space-7);
+    padding: clamp(1.5rem, 0.6rem + 4vw, 4.5rem) clamp(1.25rem, 0.4rem + 4vw, 4.5rem);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+  }
+  .first-day-head { display: grid; gap: var(--space-4); align-content: start; justify-items: start; }
+  .first-day-head p { font-size: var(--text-lead); max-width: 24rem; margin-bottom: var(--space-2); }
+
+  .steps { display: grid; gap: 0; counter-reset: step; }
+  .step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    gap: var(--space-3);
+    padding-bottom: var(--space-6);
+  }
+  .step:last-child { padding-bottom: 0; }
+  /* Thin line joining the steps */
+  .step:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: calc(1.25rem - 0.5px);
+    top: 2.75rem;
+    bottom: 0.5rem;
+    width: 1px;
+    background: var(--color-border);
+  }
+  .step-num {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    border: 1px solid var(--color-border);
+    background: var(--color-bg);
+    color: var(--color-accent);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.9375rem;
+  }
+  .step h3 { margin: 0.35rem 0 var(--space-2); text-wrap: wrap; }
+  .step p { max-width: 32rem; }
+
+  @media (min-width: 960px) {
+    .first-day-panel { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-8); }
+  }
+</style>

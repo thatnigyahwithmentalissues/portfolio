@@ -1,0 +1,71 @@
+---
+import { site } from '../data/site.js';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <p class="footer-name">{site.name}</p>
+        <p class="muted">{site.tagline}.</p>
+      </div>
+
+      <div>
+        <h2 class="footer-title">Contact</h2>
+        <ul class="footer-list">
+          <li><a href={site.phoneHref}>{site.phone}</a></li>
+          <li><a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener">WhatsApp us</a></li>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li class="muted">{site.address.lines.join(', ')}</li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="footer-title">Timings</h2>
+        <ul class="footer-list">
+          {site.batches.map((b) => (
+            <li><span class="muted">{b.name === 'Sunday' ? 'Sunday' : `${b.name}, ${b.days}`}:</span> {b.time}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>{site.sampleNotice}</p>
+      <p>© {year} {site.name} · Photos from Unsplash</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: calc(var(--section-gap) / 2);
+    padding-block: var(--space-8) var(--space-6);
+    border-top: 1px solid var(--color-border);
+    font-size: var(--text-small);
+  }
+  .footer-grid { display: grid; gap: var(--space-7); }
+  .footer-name { font-family: var(--font-heading); font-weight: 600; font-size: 1.25rem; letter-spacing: -0.03em; margin-bottom: var(--space-2); }
+  .footer-title { font-family: var(--font-body); font-size: 0.9375rem; font-weight: 600; letter-spacing: 0; margin-bottom: var(--space-3); color: var(--color-text); }
+  .footer-list { display: grid; gap: var(--space-2); }
+  .footer-list a { text-decoration: none; }
+  .footer-list a:hover { text-decoration: underline; }
+
+  .footer-bottom {
+    display: grid;
+    gap: var(--space-2);
+    margin-top: var(--space-8);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+  }
+
+  @media (min-width: 760px) {
+    .footer-grid { grid-template-columns: 1.2fr 1fr 1.3fr; }
+    .footer-bottom { grid-template-columns: 1fr auto; }
+  }
+  /* Room for the floating WhatsApp button so it never covers the last line */
+  @media (max-width: 767px) {
+    .site-footer { padding-bottom: calc(var(--space-6) + 76px); }
+  }
+</style>
