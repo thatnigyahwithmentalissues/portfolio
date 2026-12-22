@@ -53,9 +53,6 @@ button { cursor: pointer; }
 .ways .btn { flex-direction: column; gap: 0; min-height: 64px; border-radius: 32px; font-size: 1.15rem; }
 .ways .btn small { font-weight: 400; font-size: .95rem; }
 .ways .guest { grid-column: 1 / -1; }
-.board { max-width: 32rem; }
-.board button { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; width: 100%; padding: 11px 0 8px; border: 0; border-top: 1px solid var(--wall-line); background: none; text-align: left; }
-.board button:hover b { text-decoration: underline; } .board .t { font-stretch: 82%; font-weight: 600; font-size: 1.2rem; }
 .hero-img { margin-inline: calc(var(--side) * -1); } .hero-img img { height: 58vw; max-height: 420px; object-fit: cover; object-position: 50% 35%; }
 
 .band { padding: clamp(52px, 8vw, 108px) var(--side); }
@@ -96,7 +93,7 @@ button { cursor: pointer; }
 
 /* Barbers */
 .team { border-bottom: 1px solid var(--wall-line); margin-top: 28px; }
-.team li { display: grid; gap: 8px; padding: 22px 0; border-top: 1px solid var(--wall-line); } .team .wide { font-size: clamp(2rem, 5vw, 3.4rem); }
+.team li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; border-top: 1px solid var(--wall-line); } .team .wide { font-size: clamp(2rem, 5vw, 3.4rem); }
 .shop { display: grid; } .shop img { height: 100%; min-height: 280px; max-height: 620px; object-fit: cover; }
 .shop-text { padding: clamp(40px, 6vw, 84px) var(--side); background: var(--chair); color: #fff; display: grid; gap: 20px; align-content: center; }
 .shop-text :focus-visible { outline-color: #fff; }
@@ -109,6 +106,8 @@ button { cursor: pointer; }
 .done h2:focus { outline: none; } .done .btn.line:hover { background: rgb(255 255 255 / .35); }
 .preview { display: grid; gap: 12px; } .preview li { padding: 14px 16px; background: var(--towel); border-radius: var(--card); white-space: pre-line; } .preview b { display: block; font-weight: 600; }
 .page { max-width: 1080px; margin: 0 auto; padding: 44px var(--side) 90px; display: grid; gap: 28px; min-height: 70vh; align-content: start; } .page h1 { font-size: clamp(2.2rem, 1.4rem + 3.4vw, 3.8rem); }
+.me { display: flex; align-items: center; gap: 18px; } .me h2, #visits { font-size: 1.8rem; }
+.face { flex: none; display: grid; place-content: center; width: 68px; height: 68px; padding-top: 5px; border-radius: 50%; background: var(--chair); color: #fff; font-size: 1.9rem; font-weight: 700; }
 .visits { display: grid; gap: 22px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); }
 .visit-card { background: var(--towel); border-radius: var(--card); padding: 18px 20px 14px; display: grid; gap: 5px; }
 .visit-card .btn { justify-self: start; margin-top: 8px; background: var(--wall-light); min-height: 46px; } .visit-card .btn:hover { background: var(--wall); }
@@ -124,7 +123,7 @@ button { cursor: pointer; }
   .book { grid-template-columns: minmax(0, 1fr) minmax(320px, 390px); gap: 6vw; } .sum { position: sticky; top: 92px; }
   .menu-groups { columns: 2; column-gap: 44px; } .menu-group { break-inside: avoid; } .fields { grid-template-columns: 1fr 1fr; }
   .days { display: grid; grid-template-columns: repeat(7, 1fr); overflow: visible; margin-inline: 0; padding: 0; } .days .pick span { min-width: 0; }
-  .team li { grid-template-columns: 1.1fr 1.6fr 160px; align-items: center; gap: 30px; } .shop { grid-template-columns: 1fr 1fr; } .shop img { max-height: none; position: absolute; inset: 0; } .shop-img { position: relative; }
+  .shop { grid-template-columns: 1fr 1fr; } .shop img { max-height: none; position: absolute; inset: 0; } .shop-img { position: relative; }
   .preview { grid-template-columns: 1fr 1fr; }
 }
 @media (min-width: 860px) and (max-width: 1240px) { .menu-groups { columns: 1; } }

@@ -22,10 +22,10 @@ test('20 people wanting one slot: one gets it', async () => {
   const env = makeEnv(), r = await Promise.allSettled(Array.from({ length: 20 }, () => book(env, order(), null, NOW)));
   assert.equal(r.filter((x) => x.status === 'fulfilled').length, 1); assert.equal(await count(env, 'bookings'), 1);
 });
-test('anyone free uses each capable barber once', async () => {
+test('anyone free uses each barber once', async () => {
   const env = makeEnv(), got = [];
-  for (let i = 0; i < 2; i++) got.push((await book(env, order({ staff: 'any' }), null, NOW)).staff);
-  assert.deepEqual(got.sort(), ['imran', 'rekha']);
+  for (let i = 0; i < 3; i++) got.push((await book(env, order({ staff: 'any' }), null, NOW)).staff);
+  assert.deepEqual(got.sort(), ['imran', 'joy', 'rekha']);
   await assert.rejects(book(env, order({ staff: 'any' }), null, NOW), status(409));
 });
 test('sending the same request twice makes one booking', async () => {
@@ -39,7 +39,7 @@ test('one phone number can hold three visits', async () => {
 });
 test('wrong barber, wrong time and bad details are refused', async () => {
   const env = makeEnv();
-  await assert.rejects(book(env, order({ services: ['facial'] }), null, NOW), status(409));
+  await assert.rejects(book(env, order({ staff: 'nobody' }), null, NOW), status(409));
   await assert.rejects(book(env, order({ start: 661 }), null, NOW), status(409));
   await assert.rejects(book(env, order({ name: '<b>x</b>' }), null, NOW), status(400));
   await assert.rejects(book(env, order({ phone: '123' }), null, NOW), status(400));

@@ -1,7 +1,7 @@
 // Demo only: bookings live in this browser for 2 hours, the sample account for 24. Nothing is sent anywhere.
 import { staff } from '../data/salon.js';
 import { calendarEvent, whatsappText } from '../lib/messages.js';
-import { addDays, at, basket, cleanName, cleanPhone, clock, freeTimes, local, mergeTimes, niceDate, person, weekday, whoCan } from '../lib/schedule.js';
+import { addDays, at, basket, cleanName, cleanPhone, clock, freeTimes, local, mergeTimes, niceDate, person, weekday } from '../lib/schedule.js';
 import { salon } from '../data/salon.js';
 const KEY = 'velora-demo';
 let memory = null; // used when the browser blocks storage
@@ -17,15 +17,8 @@ function load() {
 }
 function save(s) { memory = s; try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {} }
 
-/** Made-up bookings from other customers, the same for everyone on the same day. */
-function others(id, date) {
-  let n = [...(id + date)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
-  const out = [];
-  for (let t = 600; t < 1170; t += 45) { n = (n * 1103515245 + 12345) >>> 0; if ((n >>> 16) % 5 < 2) out.push([t, t + 30]); }
-  return out;
-}
-const busy = (s, id, date, ignore) => [...others(id, date), ...s.bookings.filter((b) => b.status === 'booked' && b.staff === id && b.date === date && b.id !== ignore).map((b) => [b.start, b.end])];
-const times = (s, ids, staffId, date, ignore) => mergeTimes(whoCan(ids).filter((p) => staffId === 'any' || p.id === staffId).map((who) => [who.id, freeTimes({ who, date, mins: basket(ids).mins, busy: busy(s, who.id, date, ignore) })]));
+const busy = (s, id, date, ignore) => s.bookings.filter((b) => b.status === 'booked' && b.staff === id && b.date === date && b.id !== ignore).map((b) => [b.start, b.end]);
+const times = (s, ids, staffId, date, ignore) => mergeTimes(staff.filter((p) => staffId === 'any' || p.id === staffId).map((who) => [who.id, freeTimes({ date, mins: basket(ids).mins, busy: busy(s, who.id, date, ignore) })]));
 const view = (b) => ({ ...b, code: 'demo', barber: person(b.staff).name, endsAt: at(b.date, b.end) });
 function preview(kind, b, contact, before) {
   const full = { ...b, ...contact }, e = calendarEvent(full), what = kind === 'cancelled' ? 'Removed from' : kind === 'changed' ? 'Updated in' : 'Added to';
@@ -41,7 +34,7 @@ function examples() {
   let d = local(Date.now()).date;
   return [[9, ['cut', 'shave'], 'imran'], [34, ['cleanup'], 'rekha']].map(([ago, ids, who], i) => {
     let date = addDays(d, -ago);
-    while (!salon.hours[weekday(date)].length || person(who).off.includes(weekday(date))) date = addDays(date, -1);
+    while (!salon.hours[weekday(date)].length) date = addDays(date, -1);
     const p = basket(ids);
     return view({ id: `example${i}`, staff: who, date, start: 660, end: 660 + p.mins, items: p.items, price: p.price, status: 'booked', example: true });
   });
@@ -55,10 +48,6 @@ export async function demo(method, path, d = {}) {
   switch (`${method} ${path}`) {
     case 'GET /config': return { googleClientId: import.meta.env.PUBLIC_GOOGLE_CLIENT_ID || null, turnstileKey: null };
     case 'GET /times': { const ids = d.services.split(','); if (!basket(ids)) fail('Choose a service.'); return { times: times(s, ids, d.staff, d.date) }; }
-    case 'GET /next': {
-      const today = local(now).date;
-      return { next: Object.fromEntries(staff.map((who) => { for (const date of [today, addDays(today, 1)]) { const t = freeTimes({ who, date, mins: 15, busy: busy(s, who.id, date) })[0]; if (t !== undefined) return [who.id, { date, start: t }]; } return [who.id, null]; })) };
-    }
     case 'POST /book': {
       const name = cleanName(d.name), phone = cleanPhone(d.phone), p = basket(d.services);
       if (!name) fail('Enter your name.', 'name');

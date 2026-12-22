@@ -32,7 +32,7 @@ To use real Google login in the demo too, add the GitHub Pages address as an ori
 3. The owner and each barber open Google Calendar, share their calendar with the service account's email, and choose "Make changes to events".
 4. Save the key file's `client_email` as `GOOGLE_SA_EMAIL` and `private_key` as `GOOGLE_SA_KEY`. Then delete the key file.
 
-Barbers can block their own time by adding any event marked Busy to that calendar.
+Barbers can block their own time by adding any event marked Busy to that calendar. Use an all-day Busy event for a day off.
 
 ### 4. WhatsApp
 1. Create a Meta business app with WhatsApp and a sender number. Check Meta's current prices for India.

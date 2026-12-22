@@ -35,7 +35,7 @@ const links = [['prices', 'Prices'], ['barbers', 'Barbers'], ['find-us', 'Find u
         <a class="brand wide" href={base}>{salon.name}</a>
         <ul>
           {links.map(([id, t]) => <li><a href={`${base}#${id}`} data-section={id}>{t}</a></li>)}
-          <li><a href={`${base}history/`} aria-current={Astro.url.pathname.includes('/history') ? 'page' : undefined}>Your visits</a></li>
+          <li><a href={`${base}profile/`} data-profile aria-current={Astro.url.pathname.includes('/profile') ? 'page' : undefined}>Log in</a></li>
         </ul>
         <a class="btn main" href={`${base}#prices`}>Book</a>
         <button class="burger" type="button" aria-label="Open menu" aria-haspopup="dialog"><i></i><i></i></button>
@@ -45,7 +45,7 @@ const links = [['prices', 'Prices'], ['barbers', 'Barbers'], ['find-us', 'Find u
       <div class="menu-top"><span class="wide brand">{salon.name}</span><button class="close" type="button" aria-label="Close menu">×</button></div>
       <ul>
         {links.map(([id, t]) => <li><a class="wide" href={`${base}#${id}`}>{t}</a></li>)}
-        <li><a class="wide" href={`${base}history/`}>Your visits</a></li>
+        <li><a class="wide" href={`${base}profile/`} data-profile>Log in</a></li>
       </ul>
       <a class="btn" href={`${base}#prices`}>Book a visit</a>
     </dialog>

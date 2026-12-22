@@ -6,6 +6,7 @@ export const me = get('/me').then((r) => r.user).catch(() => null);
 export function show(user) {
   const out = $('#ways-out'), inn = $('#ways-in');
   if (out) { out.hidden = !!user; inn.hidden = !user; }
+  $$('[data-profile]').forEach((e) => { e.textContent = user ? 'Your profile' : 'Log in'; });
   $$('[data-user-name]').forEach((e) => { e.textContent = user?.name || ''; });
 }
 async function finish(credential) {

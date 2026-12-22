@@ -1,5 +1,5 @@
 import { cookie, currentUser, deleteAccount, login, logout } from './auth.js';
-import { book, cancel, change, find, history, next, publicView, staffUpdate, times } from './bookings.js';
+import { book, cancel, change, find, history, publicView, staffUpdate, times } from './bookings.js';
 import { flush, tidy } from './outbox.js';
 import { Fail, sha, verify } from './util.js';
 
@@ -38,7 +38,6 @@ export async function handle(req, env, ctx, now = Date.now()) {
       await limit(env, req, 'times', 600, now);
       return json({ times: await times(env, { ids: String(q.services || '').split(','), staffId: q.staff || 'any', date: q.date, now }) });
     }
-    case 'GET /next': await limit(env, req, 'times', 600, now); return json({ next: await next(env, now) });
     case 'POST /book': {
       await limit(env, req, 'book', 12, now);
       await human(env, req, body.turnstile);

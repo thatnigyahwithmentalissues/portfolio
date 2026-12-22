@@ -18,7 +18,7 @@ export function d1() {
   };
 }
 export const NOW = at('2026-12-23', 9 * 60); // Wednesday, 9 am in India
-export const DAY = '2026-12-24'; // Thursday: Joy is off
+export const DAY = '2026-12-24';
 export const makeEnv = (extra = {}) => ({ DB: d1(), DRY_RUN: '1', LINK_SECRET: 'test-only-secret-test-only-secret-1234', GOOGLE_CLIENT_ID: 'client-1',
   STAFF_CONTACTS: JSON.stringify({ owner: { phone: '911', calendar: 'owner@x' }, imran: { phone: '912', calendar: 'imran@x' }, rekha: { phone: '913', calendar: 'rekha@x' }, joy: { phone: '914', calendar: 'joy@x' } }), ...extra });
 let n = 0;

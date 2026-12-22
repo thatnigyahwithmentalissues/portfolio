@@ -1,4 +1,4 @@
-import { addDays, at, basket, blocks, cleanName, cleanPhone, freeTimes, isDate, local, mergeTimes, overlaps, person, whoCan } from '../src/lib/schedule.js';
+import { at, basket, blocks, cleanName, cleanPhone, freeTimes, isDate, mergeTimes, overlaps, person } from '../src/lib/schedule.js';
 import { staff } from '../src/data/salon.js';
 import { busy } from './calendar.js';
 import { queue } from './outbox.js';
@@ -17,7 +17,7 @@ export function without(list, own) {
 export async function times(env, { ids, staffId, date, now = Date.now(), ignore }) {
   const plan = basket(ids);
   if (!plan || !isDate(date)) throw new Fail(400, 'Choose a service and a date.');
-  const people = whoCan(ids).filter((p) => staffId === 'any' || p.id === staffId);
+  const people = staff.filter((p) => staffId === 'any' || p.id === staffId);
   if (!people.length) return [];
   let cal;
   const taken = await env.DB.prepare('SELECT staff, block FROM slots WHERE date = ? AND booking_id <> ?').bind(date, ignore?.id || '').all();
@@ -28,22 +28,8 @@ export async function times(env, { ids, staffId, date, now = Date.now(), ignore 
   return mergeTimes(people.map((who) => {
     const own = ignore && ignore.staff === who.id && ignore.date === date ? [ignore.start, ignore.end] : null;
     const list = [...without(cal[who.id], own), ...taken.results.filter((t) => t.staff === who.id).map((t) => [t.block, t.block + 15])];
-    return [who.id, freeTimes({ who, date, mins: plan.mins, busy: list, now })];
+    return [who.id, freeTimes({ date, mins: plan.mins, busy: list, now })];
   }));
-}
-
-/** Each barber's next free time today or tomorrow for a 15-minute visit. */
-export async function next(env, now = Date.now()) {
-  const today = local(now).date, out = Object.fromEntries(staff.map((p) => [p.id, null]));
-  for (const date of [today, addDays(today, 1)]) {
-    const [cal, taken] = await Promise.all([busy(env, staff.map((p) => p.id), date), env.DB.prepare('SELECT staff, block FROM slots WHERE date = ?').bind(date).all()]);
-    for (const who of staff) {
-      if (out[who.id]) continue;
-      const t = freeTimes({ who, date, mins: 15, now, busy: [...cal[who.id], ...taken.results.filter((x) => x.staff === who.id).map((x) => [x.block, x.block + 15])] })[0];
-      if (t !== undefined) out[who.id] = { date, start: t };
-    }
-  }
-  return out;
 }
 
 const hold = (env, b) => env.DB.prepare(

@@ -3,10 +3,10 @@ import { salon } from '../data/salon.js';
 import { addDays, clock, local, weekday } from '../lib/schedule.js';
 import { h } from './dom.js';
 const fmt = (date, o) => new Intl.DateTimeFormat('en-IN', { ...o, timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`));
-export function days(box, pick, isOff = () => false) {
+export function days(box, pick) {
   const today = local(Date.now()).date;
   const old = box.querySelector('input:checked')?.value;
-  const list = Array.from({ length: salon.bookingDays }, (_, i) => addDays(today, i)).map((date) => ({ date, off: !salon.hours[weekday(date)].length || isOff(weekday(date)) }));
+  const list = Array.from({ length: salon.bookingDays }, (_, i) => addDays(today, i)).map((date) => ({ date, off: !salon.hours[weekday(date)].length }));
   const chosen = list.find((d) => d.date === old && !d.off)?.date || list.find((d) => !d.off)?.date;
   const left = box.scrollLeft;
   box.replaceChildren(...list.map(({ date, off }, i) => h('label', { class: 'pick' },

@@ -10,10 +10,12 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const live = import.meta.env.MODE === 'live';
 const groups = [...new Set(services.map((s) => s.group))];
 const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-const hours = [1, 2, 3, 4, 5, 6, 0].map((d) => [dayNames[d], salon.hours[d].map(([a, b]) => `${clock(toMin(a))} to ${clock(toMin(b))}`).join(', ') || 'Closed']);
+const label = (d) => salon.hours[d].map(([a, b]) => `${clock(toMin(a))} to ${clock(toMin(b))}`).join(', ') || 'Closed';
+const same = dayNames.every((_, d) => label(d) === label(0));
+const hours = [...(same ? [['Every day', label(0)]] : [1, 2, 3, 4, 5, 6, 0].map((d) => [dayNames[d], label(d)])), ...salon.breaks.map(([a, b]) => ['Break', `${clock(toMin(a))} to ${clock(toMin(b))}`])];
 const faq = [
   ['When do I pay?', 'After your visit, at the salon. Nothing is paid on this website.'],
-  ['Can I change or cancel?', 'Yes, any time before your visit starts. Use the visit link you get after booking, or open Your visits if you are logged in.'],
+  ['Can I change or cancel?', 'Yes, any time before your visit starts. Use the visit link you get after booking, or open Your profile if you are logged in.'],
   ['Do I need an account?', 'No. Book as a guest with your name and phone number. With an account you can also see your past visits and what you paid.'],
   ['What if I want something that is not listed?', 'Call or WhatsApp us first. We will tell you the price and how long it takes.'],
 ];
@@ -30,11 +32,7 @@ const faq = [
       </div>
       <div id="ways-in" hidden>
         <p style="margin-bottom:12px">Hello, <b data-user-name></b>.</p>
-        <div class="row"><a class="btn main" href="#prices">Book a visit</a><a class="btn" href={`${base}history/`}>Your visits</a></div>
-      </div>
-      <div class="board">
-        <p class="soft" style="margin-bottom:6px">Next free</p>
-        {staff.map((p) => <button type="button" data-book-staff={p.id}><b>{p.name}</b><span class="t" data-next={p.id}>Checking</span></button>)}
+        <div class="row"><a class="btn main" href="#prices">Book a visit</a><a class="btn" href={`${base}profile/`}>Your profile</a></div>
       </div>
     </div>
     <div class="hero-img"><Image src={hero} alt="Barber cutting a length of dark hair, with a red comb held in it" widths={[640, 1000, 1500, 2000]} sizes="(min-width: 860px) 48vw, 100vw" loading="eager" fetchpriority="high" /></div>
@@ -58,7 +56,6 @@ const faq = [
               <label class="pick"><input type="radio" name="staff" value="any" checked /><span>Anyone free</span></label>
               {staff.map((p) => <label class="pick"><input type="radio" name="staff" value={p.id} /><span>{p.name}</span></label>)}
             </div>
-            <p class="soft" id="staff-note" style="margin-top:10px" aria-live="polite"></p>
           </fieldset>
           <fieldset><legend>Which day?</legend><div class="picks days" id="days"></div></fieldset>
           <fieldset><legend>What time?</legend><div id="times" aria-live="polite"><p class="soft">Choose a service to see free times.</p></div><p class="error" role="alert" data-error="time"></p></fieldset>
@@ -91,9 +88,10 @@ const faq = [
   </section>
 
   <section class="band" id="barbers">
-    <h2>Who will cut your hair</h2>
+    <h2>Your barbers</h2>
+    <p style="margin-top:12px">Everyone here does every service, so pick whoever you like.</p>
     <ul class="team">
-      {staff.map((p) => <li><p class="wide">{p.name}</p><div><h3>{p.role}</h3><p>{p.note}{p.off.length ? ` Off on ${p.off.map((d) => `${dayNames[d]}s`).join(' and ')}.` : ''}</p></div><button class="btn" type="button" data-book-staff={p.id}>Book {p.name}</button></li>)}
+      {staff.map((p) => <li><p class="wide">{p.name}</p><button class="btn" type="button" data-book-staff={p.id}>Book {p.name}</button></li>)}
     </ul>
   </section>
   <Image src={cut} alt="Close view of a comb and scissors trimming short dark hair" widths={[640, 1100, 1800]} sizes="100vw" style="height:clamp(240px,42vw,560px);object-fit:cover;object-position:50% 60%" />

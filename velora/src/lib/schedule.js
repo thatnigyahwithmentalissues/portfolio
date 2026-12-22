@@ -35,15 +35,13 @@ export function basket(ids) {
   };
 }
 
-export const whoCan = (ids) => staff.filter((p) => ids.every((id) => p.does.includes(id)));
 export const person = (id) => staff.find((p) => p.id === id);
 
 /** Free start times (minutes since midnight). busy is a list of [startMin, endMin] on that date. */
-export function freeTimes({ who, date, mins, busy = [], now = Date.now() }) {
+export function freeTimes({ date, mins, busy = [], now = Date.now() }) {
   const today = local(now).date;
   if (!isDate(date) || date < today || date > addDays(today, salon.bookingDays - 1)) return [];
-  if (who.off.includes(weekday(date))) return [];
-  const blocked = [...busy, ...who.breaks.map(([a, b]) => [toMin(a), toMin(b)])];
+  const blocked = [...busy, ...salon.breaks.map(([a, b]) => [toMin(a), toMin(b)])];
   const out = [];
   for (const [open, close] of salon.hours[weekday(date)] || []) {
     for (let s = toMin(open); s + mins <= toMin(close); s += BLOCK) {

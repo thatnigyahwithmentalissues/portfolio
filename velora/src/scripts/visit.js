@@ -23,13 +23,13 @@ function draw(v, preview, note) {
     tools.append(main);
   }
   function editor() {
-    const ids = v.items.map((s) => s.id), people = staff.filter((p) => ids.every((i) => p.does.includes(i)));
+    const people = staff;
     const days = h('div', { class: 'picks days' }), times = h('div', { 'aria-live': 'polite' }), form = h('form', { style: 'display:grid;gap:22px' });
     const val = (n) => form.querySelector(`[name=${n}]:checked`)?.value;
     let n = 0;
     const load = async () => {
       const turn = ++n, who = people.find((p) => p.id === val('staff'));
-      const date = picker.days(days, load, (d) => who.off.includes(d));
+      const date = picker.days(days, load);
       try { const r = await get('/visit/times', { ...key, staff: who.id, date }); if (turn === n) picker.times(times, r.times, () => { err.textContent = ''; }); } catch (e) { if (turn === n) times.replaceChildren(h('p', { class: 'error' }, e.message)); }
     };
     form.append(h('div', { class: 'picks', role: 'group', 'aria-label': 'Barber' }, people.map((p) => h('label', { class: 'pick' }, h('input', { type: 'radio', name: 'staff', value: p.id, checked: p.id === v.staff, onchange: load }), h('span', {}, p.name)))), days, times, h('div', { class: 'row' }, h('button', { class: 'btn main' }, 'Save new time'), h('button', { class: 'btn line', type: 'button', onclick: () => draw(v) }, 'Keep current time')));

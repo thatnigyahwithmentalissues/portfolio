@@ -14,16 +14,9 @@ export const salon = {
   address: ['No. 00, Sample Road, ground floor', 'Example Nagar, Guwahati 781000'],
   landmark: 'Next to the pharmacy, two shops after the bus stop. Two-wheeler parking in front.',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Guwahati',
-  // 0 = Sunday. 24-hour India time. An empty list means closed.
-  hours: {
-    0: [['09:00', '20:00']],
-    1: [['10:00', '20:00']],
-    2: [],
-    3: [['10:00', '20:00']],
-    4: [['10:00', '20:00']],
-    5: [['10:00', '20:00']],
-    6: [['09:00', '20:00']],
-  },
+  // 0 = Sunday. 24-hour India time. Same every day; an empty list would mean closed.
+  hours: Object.fromEntries([0, 1, 2, 3, 4, 5, 6].map((day) => [day, [['10:00', '20:00']]])),
+  breaks: [['14:00', '15:00']], // the whole team, every day
   bookingDays: 14, // how far ahead people can book
   noticeMinutes: 30, // earliest booking from now
 };
@@ -41,8 +34,9 @@ export const services = [
   { id: 'brow', group: 'Skin', name: 'Eyebrow threading', detail: 'Shape kept natural', price: 50, mins: 15 },
 ];
 
+// Everyone does every service. A day off is added as an event in that person's Google Calendar.
 export const staff = [
-  { id: 'imran', name: 'Imran', role: 'Cuts and shaves', note: 'Short cuts, fades and clean shaves.', does: ['cut', 'kids', 'shave', 'beard'], breaks: [['14:00', '14:45']], off: [] },
-  { id: 'rekha', name: 'Rekha', role: 'Skin and long hair', note: 'Long cuts, colour, facials and threading.', does: ['cut', 'long', 'kids', 'colour', 'cleanup', 'facial', 'brow'], breaks: [['13:15', '14:00']], off: [1] },
-  { id: 'joy', name: 'Joy', role: 'Cuts and colour', note: 'Textured cuts, beard shaping and colour.', does: ['cut', 'long', 'colour', 'shave', 'beard', 'cleanup'], breaks: [['14:45', '15:30']], off: [4] },
+  { id: 'imran', name: 'Imran' },
+  { id: 'rekha', name: 'Rekha' },
+  { id: 'joy', name: 'Joy' },
 ];
