@@ -1,0 +1,69 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import { salon } from '../data/salon.js';
+import font from '../assets/fonts/anek-latin-latin-wdth-normal.woff2?url';
+import hero from '../assets/images/hero.jpg';
+const { title = `${salon.name}: ${salon.tagline}`, home = false } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const live = import.meta.env.MODE === 'live';
+const og = await getImage({ src: hero, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const links = [['prices', 'Prices'], ['barbers', 'Barbers'], ['find-us', 'Find us']];
+---
+<!doctype html>
+<html lang="en-IN" data-base={base}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={salon.description} />
+    {(!live || !home) && <meta name="robots" content="noindex" />}
+    <meta name="referrer" content="strict-origin" />
+    <meta name="theme-color" content="#dbe7d0" />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={salon.description} />
+    <meta property="og:image" content={new URL(og.src, Astro.site).href} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="nav-wrap">
+      <nav class="nav" aria-label="Main">
+        <a class="brand wide" href={base}>{salon.name}</a>
+        <ul>
+          {links.map(([id, t]) => <li><a href={`${base}#${id}`} data-section={id}>{t}</a></li>)}
+          <li><a href={`${base}history/`} aria-current={Astro.url.pathname.includes('/history') ? 'page' : undefined}>Your visits</a></li>
+        </ul>
+        <a class="btn main" href={`${base}#prices`}>Book</a>
+        <button class="burger" type="button" aria-label="Open menu" aria-haspopup="dialog"><i></i><i></i></button>
+      </nav>
+    </div>
+    <dialog class="menu" aria-label="Menu">
+      <div class="menu-top"><span class="wide brand">{salon.name}</span><button class="close" type="button" aria-label="Close menu">×</button></div>
+      <ul>
+        {links.map(([id, t]) => <li><a class="wide" href={`${base}#${id}`}>{t}</a></li>)}
+        <li><a class="wide" href={`${base}history/`}>Your visits</a></li>
+      </ul>
+      <a class="btn" href={`${base}#prices`}>Book a visit</a>
+    </dialog>
+    <main id="main"><slot /></main>
+    <dialog class="box" id="login" aria-labelledby="login-title">
+      <h2 id="login-title" style="font-size:1.8rem">Log in</h2>
+      <p id="login-text"></p>
+      <div id="google-button"></div>
+      {!live && <button class="btn main" type="button" id="sample-login">Use the sample account</button>}
+      <p class="error" role="alert" id="login-error"></p>
+      <button class="text-btn" type="button" data-close>Not now</button>
+    </dialog>
+    <footer class="foot">
+      <p class="wide" style="font-size:1.6rem">{salon.name}</p>
+      <p>{salon.address.join(', ')}</p>
+      <p><a href={salon.phoneHref}>{salon.phone}</a></p>
+      {!live && <p>{salon.sampleNotice}</p>}
+    </footer>
+    <script>import '../scripts/nav.js'; import '../scripts/account.js';</script>
+  </body>
+</html>

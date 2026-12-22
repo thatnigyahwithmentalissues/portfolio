@@ -7,6 +7,7 @@ Sample websites for local businesses. Each sample lives in its own folder and is
 | Sample | Live | Code |
 | --- | --- | --- |
 | Ridgeform (gym) | [View site](https://thatnigyahwithmentalissues.github.io/portfolio/ridgeform/) | [`ridgeform/`](ridgeform/) |
+| VELORA (salon with booking) | [View site](https://thatnigyahwithmentalissues.github.io/portfolio/velora/) | [`velora/`](velora/) |
 
 ## How it is published
 

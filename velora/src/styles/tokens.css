@@ -1,0 +1,19 @@
+/* Rebrand here: colours, font and shape for the whole site. */
+:root {
+  --wall: #dbe7d0;      /* pistachio, main background */
+  --wall-light: #eef4e8;
+  --wall-line: #a9bba0;
+  --chair: #861f2b;     /* oxblood, main actions and choices */
+  --chair-dark: #6a1520;
+  --ink: #1b2420;
+  --soft: #4b5a51;      /* secondary text */
+  --towel: #ffffff;
+  --mirror: #a9c9d8;    /* confirmations */
+  --amount: #1f6b3a;    /* amounts in visit history only */
+  --font: 'Anek Latin Variable', 'Segoe UI', system-ui, sans-serif;
+  --card: 14px;
+  --pill: 999px;
+  --side: clamp(18px, 5vw, 76px);
+}
+@font-face { font-family: 'Anek Latin Variable'; font-display: swap; font-weight: 100 800; font-stretch: 75% 125%; src: url('../assets/fonts/anek-latin-latin-wdth-normal.woff2') format('woff2-variations'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Anek Latin Variable'; font-display: swap; font-weight: 100 800; font-stretch: 75% 125%; src: url('../assets/fonts/anek-latin-latin-ext-wdth-normal.woff2') format('woff2-variations'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4; }

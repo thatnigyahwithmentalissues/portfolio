@@ -1,0 +1,114 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import { salon, services, staff } from '../data/salon.js';
+import { clock, duration, rupees, toMin } from '../lib/schedule.js';
+import hero from '../assets/images/hero.jpg';
+import cut from '../assets/images/cut.jpg';
+import chairs from '../assets/images/chairs.jpg';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const live = import.meta.env.MODE === 'live';
+const groups = [...new Set(services.map((s) => s.group))];
+const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const hours = [1, 2, 3, 4, 5, 6, 0].map((d) => [dayNames[d], salon.hours[d].map(([a, b]) => `${clock(toMin(a))} to ${clock(toMin(b))}`).join(', ') || 'Closed']);
+const faq = [
+  ['When do I pay?', 'After your visit, at the salon. Nothing is paid on this website.'],
+  ['Can I change or cancel?', 'Yes, any time before your visit starts. Use the visit link you get after booking, or open Your visits if you are logged in.'],
+  ['Do I need an account?', 'No. Book as a guest with your name and phone number. With an account you can also see your past visits and what you paid.'],
+  ['What if I want something that is not listed?', 'Call or WhatsApp us first. We will tell you the price and how long it takes.'],
+];
+---
+<Layout home>
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Good hair, at a time that suits you.</h1>
+      <p>Pick a barber and a free time. Pay at the salon after your visit.</p>
+      <div class="ways" id="ways-out">
+        <a class="btn main guest" href="#prices">Book as guest<small>No account</small></a>
+        <button class="btn" type="button" data-login="new">Sign in<small>I'm new here</small></button>
+        <button class="btn" type="button" data-login="back">Log in<small>I've been before</small></button>
+      </div>
+      <div id="ways-in" hidden>
+        <p style="margin-bottom:12px">Hello, <b data-user-name></b>.</p>
+        <div class="row"><a class="btn main" href="#prices">Book a visit</a><a class="btn" href={`${base}history/`}>Your visits</a></div>
+      </div>
+      <div class="board">
+        <p class="soft" style="margin-bottom:6px">Next free</p>
+        {staff.map((p) => <button type="button" data-book-staff={p.id}><b>{p.name}</b><span class="t" data-next={p.id}>Checking</span></button>)}
+      </div>
+    </div>
+    <div class="hero-img"><Image src={hero} alt="Barber cutting a length of dark hair, with a red comb held in it" widths={[640, 1000, 1500, 2000]} sizes="(min-width: 860px) 48vw, 100vw" loading="eager" fetchpriority="high" /></div>
+  </section>
+
+  <section class="band light" id="prices">
+    <div id="booking">
+      <h2 style="margin-bottom:34px">Prices and booking</h2>
+      <form class="book" id="book-form" novalidate>
+        <div class="steps">
+          <fieldset><legend>What would you like?</legend>
+            <div class="menu-groups">
+              {groups.map((g) => <div class="menu-group"><h3>{g}</h3>
+                {services.filter((s) => s.group === g).map((s) => <label class="service"><input type="checkbox" name="service" value={s.id} /><span><b>{s.name}</b><small>{s.detail}</small></span><span class="p">{rupees(s.price)}<small>{duration(s.mins)}</small></span></label>)}
+              </div>)}
+            </div>
+            <p class="error" role="alert" data-error="service"></p>
+          </fieldset>
+          <fieldset><legend>Who with?</legend>
+            <div class="picks" id="staff">
+              <label class="pick"><input type="radio" name="staff" value="any" checked /><span>Anyone free</span></label>
+              {staff.map((p) => <label class="pick"><input type="radio" name="staff" value={p.id} /><span>{p.name}</span></label>)}
+            </div>
+            <p class="soft" id="staff-note" style="margin-top:10px" aria-live="polite"></p>
+          </fieldset>
+          <fieldset><legend>Which day?</legend><div class="picks days" id="days"></div></fieldset>
+          <fieldset><legend>What time?</legend><div id="times" aria-live="polite"><p class="soft">Choose a service to see free times.</p></div><p class="error" role="alert" data-error="time"></p></fieldset>
+          <div><p class="step-title">Your details</p>
+            <div class="fields">
+              <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" maxlength="60" aria-describedby="name-error" /><p class="error" id="name-error" data-error="name"></p></div>
+              <div class="field"><label for="phone">Mobile number</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="17" aria-describedby="phone-error" /><p class="error" id="phone-error" data-error="phone"></p></div>
+            </div>
+            {!live && <p class="soft" style="margin-top:12px">This is a demo. Your name and number stay on this page and are not sent or saved.</p>}
+          </div>
+        </div>
+        <aside class="sum" aria-label="Your booking">
+          <h3>Your visit</h3>
+          <dl id="summary"></dl>
+          <p class="total" id="total">₹0</p>
+          <p class="pay">Pay at the salon after your visit.</p>
+          <div id="human-check"></div>
+          <button class="hold" id="hold" type="button" aria-describedby="hold-msg">
+            <svg viewBox="0 0 800 92" preserveAspectRatio="none" aria-hidden="true"><path fill="#861f2b" d="M0 12Q50 0 100 12T200 12T300 12T400 12T500 12T600 12T700 12T800 12V92H0Z" /></svg>
+            <span>Hold to book</span>
+          </button>
+          <p class="hold-msg" id="hold-msg" role="status"></p>
+          <button class="text-btn" type="button" id="tap-book">Can't hold? Book with a tap</button>
+        </aside>
+      </form>
+    </div>
+    <div id="confirmed" hidden></div>
+    <dialog class="box" id="confirm" aria-labelledby="confirm-title"><h2 id="confirm-title" style="font-size:1.8rem">Book this visit?</h2><p id="confirm-text"></p><div class="row"><button class="btn main" type="button" id="confirm-yes">Book it</button><button class="btn line" type="button" data-close>Go back</button></div></dialog>
+    <noscript><p>Booking needs JavaScript. Call <a href={salon.phoneHref}>{salon.phone}</a> to book.</p></noscript>
+  </section>
+
+  <section class="band" id="barbers">
+    <h2>Who will cut your hair</h2>
+    <ul class="team">
+      {staff.map((p) => <li><p class="wide">{p.name}</p><div><h3>{p.role}</h3><p>{p.note}{p.off.length ? ` Off on ${p.off.map((d) => `${dayNames[d]}s`).join(' and ')}.` : ''}</p></div><button class="btn" type="button" data-book-staff={p.id}>Book {p.name}</button></li>)}
+    </ul>
+  </section>
+  <Image src={cut} alt="Close view of a comb and scissors trimming short dark hair" widths={[640, 1100, 1800]} sizes="100vw" style="height:clamp(240px,42vw,560px);object-fit:cover;object-position:50% 60%" />
+
+  <section class="shop" id="find-us">
+    <div class="shop-text">
+      <h2>Find us</h2>
+      <p>{salon.address[0]}<br />{salon.address[1]}</p>
+      <p>{salon.landmark}</p>
+      <dl class="hours">{hours.map(([d, h]) => <div><dt>{d}</dt><dd>{h}</dd></div>)}</dl>
+      <div class="row"><a class="btn" href={salon.mapsUrl} target="_blank" rel="noopener">Open in Maps</a><a class="btn line" style="color:#fff;background:none" href={`https://wa.me/${salon.whatsapp}`} target="_blank" rel="noopener">WhatsApp us</a></div>
+    </div>
+    <div class="shop-img"><Image src={chairs} alt="Red salon chairs in a bright white room" widths={[640, 1100, 1800]} sizes="(min-width: 860px) 50vw, 100vw" /></div>
+  </section>
+
+  <section class="band light faq-band"><div class="faq"><h2 style="margin-bottom:26px">Before you come</h2>{faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div></section>
+  <script>import '../scripts/booking.js';</script>
+</Layout>

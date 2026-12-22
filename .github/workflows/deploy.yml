@@ -1,6 +1,7 @@
 # Builds every sample and publishes the portfolio to GitHub Pages on each push to main.
 #   https://<user>.github.io/<repo>/            portfolio landing page (index.html at the repo root)
 #   https://<user>.github.io/<repo>/ridgeform/  Ridgeform sample
+#   https://<user>.github.io/<repo>/velora/  VELORA sample (browser demo; the live booking server runs on Cloudflare)
 # To add a sample: put it in its own folder and copy the "Build Ridgeform" step for it.
 name: Deploy portfolio to GitHub Pages
 
@@ -32,7 +33,9 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: ridgeform/package-lock.json
+          cache-dependency-path: |
+            ridgeform/package-lock.json
+            velora/package-lock.json
 
       - name: Build Ridgeform
         working-directory: ridgeform
@@ -42,11 +45,21 @@ jobs:
           npm ci
           npm run build
 
+      - name: Build VELORA demo
+        working-directory: velora
+        env:
+          BASE_PATH: ${{ env.REPO_PATH }}/velora
+        run: |
+          npm ci
+          npm test
+          npm run build
+
       - name: Assemble site
         run: |
-          mkdir -p _site/ridgeform
+          mkdir -p _site/ridgeform _site/velora
           cp index.html _site/
           cp -r ridgeform/dist/. _site/ridgeform/
+          cp -r velora/dist/. _site/velora/
 
       - uses: actions/upload-pages-artifact@v4
         with:
